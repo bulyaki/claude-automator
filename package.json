@@ -2,7 +2,8 @@
   "name": "claude-automator",
   "displayName": "Claude Automator",
   "description": "Automatically toggles Claude Code Yes clicks.",
-  "version": "0.0.6",
+  "version": "0.0.7",
+  "license": "GPL-3.0-or-later",
   "publisher": "PeterBulyaki",
   "icon": "images/icon.png",
   "engines": {
