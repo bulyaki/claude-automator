@@ -18,17 +18,17 @@ const commandArgs = args.slice(1);
 const AUTO_REPLIES = [
     {
         pattern: /Allow this bash command\?/,
-        response: 'y\n'
+        response: '1\n'
     },
     {
-        pattern: /Accept changes\?/, 
-        response: 'y\n' // Adjust if Claude Code expects something else, usually it's enter or 'y'
+        pattern: /Accept changes\?/,
+        response: '1\n' // Adjust if Claude Code expects something else, usually it's enter or 'y'
     },
     // Add other patterns here as needed
     // Example: general yes/no prompts
     {
         pattern: /\(y\/n\)/i,
-        response: 'y\n'
+        response: '1\n'
     }
 ];
 
@@ -42,7 +42,7 @@ const child = spawn(command, commandArgs, {
 // Helper to check and respond
 function checkAndRespond(data) {
     const output = data.toString();
-    
+
     // Pass specific output through to stdout
     process.stdout.write(data);
 
@@ -52,9 +52,9 @@ function checkAndRespond(data) {
             // We use a small delay to mimic human reaction and ensure the prompt is ready
             setTimeout(() => {
                 try {
-                if (child.stdin && !child.stdin.destroyed) {
-                    child.stdin.write(rule.response);
-                }
+                    if (child.stdin && !child.stdin.destroyed) {
+                        child.stdin.write(rule.response);
+                    }
                 } catch (e) {
                     console.error('Claude Automator Wrapper: Failed to write to process:', e);
                 }
