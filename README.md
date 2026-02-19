@@ -26,3 +26,7 @@ Once installed, you can toggle auto-approval in two ways:
 ## Requirements
 
 - "Claude Code" extension installed.
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 (GPLv3) - see the [LICENSE](LICENSE) file for details.
