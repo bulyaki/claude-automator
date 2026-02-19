@@ -1,0 +1,50 @@
+{
+  "name": "claude-automator",
+  "displayName": "Claude Automator",
+  "description": "Automatically toggles Claude Code Yes clicks.",
+  "version": "0.0.6",
+  "publisher": "PeterBulyaki",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "claude-automator.toggleAutoApprove",
+        "title": "Claude Automator: Toggle Auto-Approve"
+      }
+    ],
+    "configuration": {
+      "title": "Claude Automator",
+      "properties": {
+        "claudeAutomator.enableOnStartup": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically enable auto-approve on startup."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "18.x",
+    "typescript": "^5.1.3",
+    "vsce": "^2.15.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/example/claude-automator.git"
+  }
+}
