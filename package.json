@@ -2,7 +2,7 @@
   "name": "claude-automator",
   "displayName": "Claude Automator",
   "description": "Automatically toggles Claude Code Yes clicks.",
-  "version": "0.0.7",
+  "version": "0.0.8",
   "license": "GPL-3.0-or-later",
   "publisher": "PeterBulyaki",
   "icon": "images/icon.png",
@@ -46,6 +46,10 @@
   },
   "repository": {
     "type": "git",
-    "url": "https://github.com/example/claude-automator.git"
-  }
+    "url": "https://github.com/bulyaki/claude-automator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/bulyaki/claude-automator/issues"
+  },
+  "homepage": "https://github.com/bulyaki/claude-automator/blob/main/README.md"
 }
