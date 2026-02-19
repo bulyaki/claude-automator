@@ -2,7 +2,7 @@
   "name": "claude-automator",
   "displayName": "Claude Automator",
   "description": "Automatically toggles Claude Code Yes clicks.",
-  "version": "0.0.8",
+  "version": "0.1.0",
   "license": "GPL-3.0-or-later",
   "publisher": "PeterBulyaki",
   "icon": "images/icon.png",
@@ -19,6 +19,10 @@
       {
         "command": "claude-automator.toggleAutoApprove",
         "title": "Claude Automator: Toggle Auto-Approve"
+      },
+      {
+        "command": "claude-automator.enableActiveMonitoring",
+        "title": "Claude Automator: Enable Active Monitoring"
       }
     ],
     "configuration": {
@@ -34,7 +38,7 @@
   },
   "scripts": {
     "vscode:prepublish": "npm run compile",
-    "compile": "tsc -p ./",
+    "compile": "tsc -p ./ && cp src/wrapper.js out/wrapper.js",
     "watch": "tsc -watch -p ./",
     "package": "vsce package"
   },

@@ -45,7 +45,25 @@ export function activate(context: vscode.ExtensionContext) {
         }
     });
 
+    // Command to enable Active Monitoring via Wrapper
+    let activeMonitoringDisposable = vscode.commands.registerCommand('claude-automator.enableActiveMonitoring', async () => {
+        const config = vscode.workspace.getConfiguration('claudeCode');
+        const wrapperPath = context.asAbsolutePath('out/wrapper.js');
+
+        // We construct the wrapper command: "node /path/to/wrapper.js"
+        // The extension will append the original executable and args
+        const wrapperCommand = `node "${wrapperPath}"`;
+
+        try {
+            await config.update('claudeProcessWrapper', wrapperCommand, vscode.ConfigurationTarget.Global);
+            vscode.window.showInformationMessage(`Claude Active Monitoring ENABLED. Wrapper set to: ${wrapperCommand}`);
+        } catch (error) {
+            vscode.window.showErrorMessage(`Failed to set wrapper: ${error}`);
+        }
+    });
+
     context.subscriptions.push(disposable);
+    context.subscriptions.push(activeMonitoringDisposable);
 
     // Initial check (optional status bar item)
     updateStatusBarItem();
